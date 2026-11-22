@@ -4,11 +4,12 @@
 
 | | |
 |---|---|
-| Student | *Name Surname* |
-| Student ID | *ID* |
+| Student | **Nurbek Khojabergen** |
+| Student ID | **24B032100** |
+| Practice lessons | Lesson #09 practice: 12.11.2026 · Lesson #10 practice: 19.11.2026 |
 | Date | 22 November 2026 |
 | AI assistant | Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), Anthropic |
-| Repository | `phonebook-assignment05` (local git repository; source export attached) |
+| Source code | https://github.com/Nurbaa11/lab1/tree/assignment05 (branch `assignment05`; tags `baseline`, `refactor`, `final`) |
 | Baseline | tag `baseline`, commit `5982f9b` |
 | Final version | tag `final` on `main` (code last changed in `ddefeff`; later commits are docs and evidence only) |
 

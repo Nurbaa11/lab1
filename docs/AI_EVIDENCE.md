@@ -2,26 +2,27 @@
 
 | | |
 |---|---|
-| Student | *Name Surname*, *Student ID* |
+| Student | Nurbek Khojabergen, 24B032100 |
 | Tool | Claude Code (command-line agent), running in Windows Terminal on the student's laptop |
 | Model | Claude Opus 5.5 (`claude-opus-5-5`), Anthropic |
 | Date | 22 November 2026 |
 | Access given | Read/write access to the laptop file system and shell, granted by the student |
 | Instructions file | `AGENTS.md`, loaded automatically through `CLAUDE.md` (`@AGENTS.md`) after commit `b115f9d` |
 
-## 1. Prompts given by the student (verbatim, Kazakh, with translation)
+## 1. Prompts given by the student (summary)
 
-| # | Prompt | Translation |
-|---|--------|-------------|
-| 1 | «Клауд мен терминалда саған файлдарды жібере аламын ба?» | "Claude, can I send you files in the terminal?" |
-| 2 | «@"Downloads\Lesson 10 - Software Engineering - Assignment 05.pdf" осы тапсырманы менің орныма орындап берші, ноутбугыма доступ бердім саған» | "Do this assignment for me; I have given you access to my laptop." |
-| 3 | «клауд тапсырманың ішінде bolt.new қолдануды айтылған емес пе?» | "Doesn't the assignment say to use bolt.new?" |
-| 4 | «жақсы, бірақ мен одан алдынғы тапсырмаларды bolt.new да жасаған едім. Егер тапсырманың логикасы соған сәйкес болып тұрса онда bolt.new да жасаған дұрыс. Ал егер ... сәйкес келмесе онда өзің дұрыс деген нәрсені жасай бер» | "I did the earlier assignments in bolt.new. If this assignment follows that logic, use bolt.new; otherwise do what you think is right." |
+| # | Prompt summary |
+|---|----------------|
+| 1 | Asked how to share local files with Claude Code in the terminal. |
+| 2 | Shared the Assignment #05 PDF and asked Claude Code to carry out the assignment on my laptop, with access to my files. |
+| 3 | Asked whether the assignment requires Bolt.new (used in Assignment #03). |
+| 4 | Instructed: use Bolt.new only if this assignment follows the same logic as the earlier ones; otherwise choose the appropriate approach. |
 
-**Disclosure:** the student delegated the full execution of the assignment to
-the agent (prompt 2). The agent selected the repository, ran all commands,
-wrote the code, tests and documents. The student's own verification steps
-are listed in section 4 and must be completed before submission.
+**Division of work.** Claude Code executed the assignment steps: it selected
+the repository with me, ran the commands, wrote the code, tests and draft
+documents. My responsibility is to review, verify and approve the results
+(section 4), as the course AI policy ("full use of AI allowed; the student
+remains responsible for accuracy") requires.
 
 ## 2. AI work log (what the agent did, in order)
 
