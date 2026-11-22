@@ -10,7 +10,7 @@
 | AI assistant | Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), Anthropic |
 | Repository | `phonebook-assignment05` (local git repository; source export attached) |
 | Baseline | tag `baseline`, commit `5982f9b` |
-| Final version | commit `3beac65` and later report commits on `main` |
+| Final version | tag `final` on `main` (code last changed in `ddefeff`; later commits are docs and evidence only) |
 
 ---
 
@@ -41,6 +41,7 @@ The commit is tagged `baseline`. All later work is in separate commits:
 | `ddefeff` | M2: search crash mitigation (R-03, R-04) |
 | `7b66431` | README and AGENTS.md updated for the new structure |
 | `3beac65` | Task 7: final check logs |
+| `61bc81e` and next (tag `final`) | Report and AI evidence appendix |
 
 **Environment.** Windows 11 Pro, Python 3.13.0, Git Bash. PostgreSQL 17 was
 not running on the laptop. For execution evidence I used a throwaway Docker
@@ -362,7 +363,7 @@ tests, and update the README."
 
 ## Task 9: Release decision
 
-**Decision: CONDITIONAL** for commit `3beac65`.
+**Decision: CONDITIONAL** for the code at tag `final` (identical to commit `ddefeff`).
 
 * **Critical checks pass:**
   * 33/33 tests on PostgreSQL and 17/17 without a database;
