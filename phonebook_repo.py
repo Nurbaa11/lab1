@@ -73,11 +73,9 @@ class PhonebookRepository:
     def search_name_prefix(self, name):
         return self._search_prefix("name", name)
 
-    # The two methods below keep the original column choice, including the
-    # baseline defects R-03/R-04 (fixed in the next mitigation commit).
-
     def search_surname_prefix(self, surname):
         return self._search_prefix("surname", surname)
 
-    def search_number_prefix(self, number):
-        return self._search_prefix("number", number)
+    def search_phone_prefix(self, phone):
+        # The table has no "number" column; the baseline queried it (R-04).
+        return self._search_prefix("phone", phone)

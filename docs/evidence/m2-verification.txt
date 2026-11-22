@@ -1,0 +1,19 @@
+# M2 (broken search, R-03/R-04) verification, 2026-11-22 22:54
+
+$ # new tests run against the pre-M2 tree (git worktree of HEAD = M1), sqlite only
+FAILED tests/test_mitigation_search.py::test_r03_surname_prefix_search_works[sqlite]
+FAILED tests/test_mitigation_search.py::test_r04_phone_prefix_search_works[sqlite]
+FAILED tests/test_mitigation_search.py::test_r04_phone_prefix_matches_many[sqlite]
+FAILED tests/test_mitigation_search.py::test_r07_insert_survives_a_later_search[sqlite]
+4 failed in 0.18s
+
+$ PB_TEST_DSN=<throwaway pg> .venv/Scripts/python -m pytest -q -rA tests/test_mitigation_search.py   # after M2
+PASSED tests/test_mitigation_search.py::test_r03_surname_prefix_search_works[sqlite]
+PASSED tests/test_mitigation_search.py::test_r03_surname_prefix_search_works[postgres]
+PASSED tests/test_mitigation_search.py::test_r04_phone_prefix_search_works[sqlite]
+PASSED tests/test_mitigation_search.py::test_r04_phone_prefix_search_works[postgres]
+PASSED tests/test_mitigation_search.py::test_r04_phone_prefix_matches_many[sqlite]
+PASSED tests/test_mitigation_search.py::test_r04_phone_prefix_matches_many[postgres]
+PASSED tests/test_mitigation_search.py::test_r07_insert_survives_a_later_search[sqlite]
+PASSED tests/test_mitigation_search.py::test_r07_insert_survives_a_later_search[postgres]
+8 passed in 0.33s

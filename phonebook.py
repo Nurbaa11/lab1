@@ -29,16 +29,14 @@ def connect():
 
 
 def all_records(repo):
-    n = input("Input 'name' to search by name, or anything else to search by number: ")
+    n = input("Input 'name' or 'surname' to search by it, "
+              "or anything else to search by phone: ")
     if n.lower() == "name":
-        name = input("input the name: ")
-        rows = repo.search_name_prefix(name)
+        rows = repo.search_name_prefix(input("input the name: "))
     elif n.lower() == "surname":
-        input("input the surname: ")
-        rows = repo.search_surname_prefix(name)  # baseline defect R-03
+        rows = repo.search_surname_prefix(input("input the surname: "))
     else:
-        number = input("Input the number: ")
-        rows = repo.search_number_prefix(number)
+        rows = repo.search_phone_prefix(input("Input the number: "))
     for row in rows:
         print(row)
 
