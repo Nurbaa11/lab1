@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 88
+extend-exclude = ["phonebook_v1.py"]  # legacy LAB10 file, not maintained
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

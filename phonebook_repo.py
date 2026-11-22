@@ -55,18 +55,29 @@ class PhonebookRepository:
             (limit, offset),
         )
 
-    # The four methods below move the original SQL unchanged, including its
-    # defects (see docs/REPORT.md, risks R-01 to R-04). They are fixed in
-    # separate mitigation commits so the refactor stays behaviour-preserving.
-
     def find_by_column(self, column, value):
-        return self._fetch(f"SELECT * FROM phonebook WHERE {column} = %s", (value,))
+        # Column names cannot be bound as parameters, so they must come from a
+        # fixed allowlist. Values are always bound with %s (risk R-02).
+        if column not in COLUMNS:
+            raise ValueError(f"unknown column: {column!r}")
+        sql = f"SELECT * FROM phonebook WHERE {column} = %s"  # nosec B608
+        return self._fetch(sql, (value,))
+
+    def _search_prefix(self, column, prefix):
+        # Values are bound with %s, never formatted into SQL (risk R-01).
+        return self._fetch(
+            f"SELECT * FROM phonebook WHERE {column} LIKE %s",  # nosec B608
+            (prefix + "%",),
+        )
 
     def search_name_prefix(self, name):
-        return self._fetch(f"SELECT * FROM phonebook WHERE name like'{name}%'")
+        return self._search_prefix("name", name)
+
+    # The two methods below keep the original column choice, including the
+    # baseline defects R-03/R-04 (fixed in the next mitigation commit).
 
     def search_surname_prefix(self, surname):
-        return self._fetch(f"SELECT * FROM phonebook WHERE surname like'{surname}%'")
+        return self._search_prefix("surname", surname)
 
     def search_number_prefix(self, number):
-        return self._fetch(f"SELECT * FROM phonebook WHERE number like'{number}%'")
+        return self._search_prefix("number", number)

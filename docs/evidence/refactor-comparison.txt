@@ -1,0 +1,5 @@
+# Refactor comparison: baseline vs refactor (tag), same 16 scenarios
+$ bash scripts/repro_baseline.sh refactor > docs/evidence/refactor-repro.txt
+$ diff <(norm baseline-repro.txt) <(norm refactor-repro.txt)   # norm keeps ###, exit codes, row counts, errors, printed rows
+diff output: (empty)
+result: OUTCOMES IDENTICAL

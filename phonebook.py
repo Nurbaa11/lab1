@@ -4,7 +4,7 @@ import csv
 
 from tabulate import tabulate
 
-from phonebook_repo import PhonebookRepository
+from phonebook_repo import COLUMNS, PhonebookRepository
 
 HEADERS = ["ID", "Name", "Surname", "Phone"]
 
@@ -95,9 +95,13 @@ def delete_data(repo, conn):
 
 
 def query_data(repo):
-    column = input("Type the name of the column which will be used for searching data: ")
+    column = input("Type the column to search by (user_id, name, surname, phone): ")
     value = input(f"Type {column} of the user: ")
-    rows = repo.find_by_column(column, value)
+    try:
+        rows = repo.find_by_column(column, value)
+    except ValueError:
+        print("Unknown column. Use one of: " + ", ".join(COLUMNS))
+        return
     print(tabulate(rows, headers=HEADERS))
 
 
