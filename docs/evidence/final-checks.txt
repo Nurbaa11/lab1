@@ -1,0 +1,64 @@
+# Final checks (commit 7b66431), 2026-11-22 22:54
+Python: Python 3.13.0
+
+$ .venv/Scripts/python -m py_compile phonebook.py phonebook_repo.py
+[exit code: 0]
+
+$ .venv/Scripts/python -m ruff check --no-cache .
+All checks passed!
+[exit code: 0]
+
+$ .venv/Scripts/python -m bandit -q phonebook.py phonebook_repo.py
+[tester]	WARNING	nosec encountered (B608), but no failed test on line 63
+[tester]	WARNING	nosec encountered (B608), but no failed test on line 69
+Run started:2026-11-22 17:54:34.437233
+
+Test results:
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: 'postgres'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.0/plugins/b106_hardcoded_password_funcarg.html
+   Location: .\phonebook.py:27:11
+26	
+27	    return psycopg2.connect(host="localhost", dbname="pp2", user="postgres",
+28	                            password="postgres", port=5432)
+29	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 172
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 2
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 0
+Files skipped (0):
+[exit code: 1]
+
+# without a database (default)
+$ .venv/Scripts/python -m pytest -q
+.................                                                        [100%]
+17 passed in 0.05s
+[exit code: 0]
+
+# with PB_TEST_DSN pointing at the throwaway container database pp2_test
+$ .venv/Scripts/python -m pytest -q
+.................................                                        [100%]
+33 passed in 0.69s
+[exit code: 0]
+
+# import without a running database (container stopped is not required: import no longer connects)
+$ .venv/Scripts/python -c import phonebook; print('import ok, no connection opened')
+import ok, no connection opened
+[exit code: 0]
+

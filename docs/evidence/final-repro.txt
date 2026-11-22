@@ -1,0 +1,178 @@
+# Baseline reproduction, ref=HEAD (7b66431), 2026-11-22 22:54
+==================================================================
+### R0 happy path: show all rows (s)
+stdin: s\\nf\\n
+------------------------------------------------------------------
+╒══════╤═════════╤═══════════╤══════════════╕
+│   ID │ Name    │ Surname   │        Phone │
+╞══════╪═════════╪═══════════╪══════════════╡
+│    1 │ Aigerim │ Sadykova  │ +77010000001 │
+├──────┼─────────┼───────────┼──────────────┤
+│    2 │ Bolat   │ Nurlanov  │ +77010000002 │
+├──────┼─────────┼───────────┼──────────────┤
+│    3 │ Dana    │ Serikova  │ +77010000003 │
+╘══════╧═════════╧═══════════╧══════════════╛
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R0b show all rows with the default Windows console encoding (cp1251)
+stdin: $'s\nf\n'
+------------------------------------------------------------------
+    run_menu(repo, conn)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 127, in run_menu
+    display_data(repo)
+    ~~~~~~~~~~~~^^^^^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 108, in display_data
+    print(tabulate(rows, headers=HEADERS, tablefmt='fancy_grid'))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurrr\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1251.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-44: character maps to <undefined>
+[exit code: 1]
+rows in table after run: 3
+==================================================================
+### R0c console insert then exit (f) commits: expect 4 rows
+stdin: $'i\ncon\nErlan\nTest\n+77019999999\nf\n'
+------------------------------------------------------------------
+Name: Surname: Phone: 
+[exit code: 0]
+rows in table after run: 4
+==================================================================
+### R1 search by name prefix works (8 -> name -> 'Ai')
+stdin: 8\\nname\\nAi\\nf\\n
+------------------------------------------------------------------
+Input 'name' or 'surname' to search by it, or anything else to search by phone: input the name: (1, 'Aigerim', 'Sadykova', '+77010000001')
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R2 search by surname crashes (8 -> surname)
+stdin: 8\\nsurname\\nSad\\nf\\n
+------------------------------------------------------------------
+Input 'name' or 'surname' to search by it, or anything else to search by phone: input the surname: (1, 'Aigerim', 'Sadykova', '+77010000001')
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R3 search by number crashes: column 'number' does not exist
+stdin: 8\\nphone\\n+7701\\nf\\n
+------------------------------------------------------------------
+Input 'name' or 'surname' to search by it, or anything else to search by phone: Input the number: (1, 'Aigerim', 'Sadykova', '+77010000001')
+(2, 'Bolat', 'Nurlanov', '+77010000002')
+(3, 'Dana', 'Serikova', '+77010000003')
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R4 SQL injection in name search: dumps all rows
+stdin: 8\\nname\\nzzz\'\ OR\ 1=1\ --\\nf\\n
+------------------------------------------------------------------
+Input 'name' or 'surname' to search by it, or anything else to search by phone: input the name: 
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R5 SQL injection in name search: deletes all rows, committed on exit
+stdin: 8\\nname\\nx\'\;\ DELETE\ FROM\ phonebook\;\ SELECT\ 1\ --\\nf\\n
+------------------------------------------------------------------
+Input 'name' or 'surname' to search by it, or anything else to search by phone: input the name: 
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R6 SQL injection via column name in query (q)
+stdin: q\\n1=1\ OR\ name\\nnobody\\nf\\n
+------------------------------------------------------------------
+Type the column to search by (user_id, name, surname, phone): Type 1=1 OR name of the user: Unknown column. Use one of: user_id, name, surname, phone
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R7 console insert is lost if the session later crashes: expect 3 rows, not 4
+stdin: i\\ncon\\nErlan\\nTest\\n+77019999999\\n8\\nphone\\n1\\n
+------------------------------------------------------------------
+Input 'name' or 'surname' to search by it, or anything else to search by phone: Input the number: 
+Traceback (most recent call last):
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 146, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 139, in main
+    run_menu(repo, conn)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 114, in run_menu
+    command = input().lower()
+              ~~~~~^^
+EOFError: EOF when reading a line
+[exit code: 1]
+rows in table after run: 3
+==================================================================
+### R8 CSV import of the repo's own empty phonebook.csv crashes
+stdin: i\\ncsv\\nphonebook.csv\\nf\\n
+------------------------------------------------------------------
+    main()
+    ~~~~^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 139, in main
+    run_menu(repo, conn)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 117, in run_menu
+    insert_data(repo)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 85, in insert_data
+    next(reader)  # Skip the header row
+    ~~~~^^^^^^^^
+StopIteration
+[exit code: 1]
+rows in table after run: 3
+==================================================================
+### R9 CSV import, header-only file (valid) works
+stdin: i\\ncsv\\nheader_only.csv\\nf\\n
+------------------------------------------------------------------
+Enter a file path with proper extension: 
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R10 pagination with page 0 crashes (negative OFFSET)
+stdin: p\\n2\\n0\\nf\\n
+------------------------------------------------------------------
+    return self._fetch(
+           ~~~~~~~~~~~^
+        "SELECT * FROM phonebook ORDER BY user_id LIMIT %s OFFSET %s",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (limit, offset),
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook_repo.py", line 29, in _fetch
+    cur.execute(sql, params)
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.InvalidRowCountInResultOffsetClause: OFFSET must not be negative
+[exit code: 1]
+rows in table after run: 3
+==================================================================
+### R11 pagination with non-number is handled
+stdin: p\\nabc\\nf\\n
+------------------------------------------------------------------
+Enter how many records per page (limit): Please enter valid integers for page size and number.
+[exit code: 0]
+rows in table after run: 3
+==================================================================
+### R12 bulk insert with non-number count crashes (9)
+stdin: 9\\ntwo\\nf\\n
+------------------------------------------------------------------
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 146, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 139, in main
+    run_menu(repo, conn)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 121, in run_menu
+    call_insert(repo, conn)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\nurrr\AppData\Local\Temp\tmp.R14pGDn3Fx\phonebook.py", line 45, in call_insert
+    num = int(input("How many users do you want to add? "))
+ValueError: invalid literal for int() with base 10: 'two'
+[exit code: 1]
+rows in table after run: 3
+==================================================================
+### R13 delete is parameterized: injection string deletes nothing
+stdin: d\\n\'\ OR\ 1=1\ --\\nf\\n
+------------------------------------------------------------------
+Type phone number which you want to delete: 
+[exit code: 0]
+rows in table after run: 3
