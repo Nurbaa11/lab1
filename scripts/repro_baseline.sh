@@ -4,14 +4,14 @@
 #   docker run -d --name pb-a05-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=pp2 \
 #       -p 5432:5432 postgres:17-alpine
 #   bash scripts/repro_baseline.sh [git-ref]   # default ref: baseline
-# Never point this at a real database: scenario R4 deletes every row.
+# Never point this at a real database: scenario R5 deletes every row.
 set -u
 REF="${1:-baseline}"
 PY="${PY:-.venv/Scripts/python}"
 WORK="$(mktemp -d)"
-git show "$REF:phonebook.py" > "$WORK/phonebook.py"
+git archive "$REF" | tar -x -C "$WORK"   # full tree: phonebook.py may import siblings
 printf 'name,surname,phone\n' > "$WORK/header_only.csv"
-cp phonebook.csv "$WORK/phonebook.csv" 2>/dev/null || true
+
 
 psql_() { docker exec -i pb-a05-pg psql -U postgres -d pp2 -qtA -c "$1"; }
 reset() {

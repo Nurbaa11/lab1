@@ -1,107 +1,14 @@
-import psycopg2
+"""Console phonebook (LAB11). Menu and prompts only; SQL lives in phonebook_repo."""
+
 import csv
-from tabulate import tabulate 
 
-conn = psycopg2.connect(host="localhost", dbname="pp2", user="postgres",
-                        password="postgres", port=5432)
+from tabulate import tabulate
 
-cur = conn.cursor()
+from phonebook_repo import PhonebookRepository
 
-cur.execute("""CREATE TABLE IF NOT EXISTS phonebook (
-      user_id SERIAL PRIMARY KEY,
-      name VARCHAR(255) NOT NULL,
-      surname VARCHAR(255) NOT NULL, 
-      phone VARCHAR(255) NOT NULL
-)
-""")
+HEADERS = ["ID", "Name", "Surname", "Phone"]
 
-
-def all_records():
-        n = input("Input 'name' to search by name, or anything else to search by number: ")
-        with conn.cursor() as cursor:
-            if n.lower() == "name":
-                name=input("input the name: ")
-                cursor.execute(f"SELECT * FROM phonebook WHERE name like'{name}%'")
-                for row in cursor.fetchall():
-                    print(row)
-            elif n.lower() == "surname":
-                surname=input("input the surname: ")
-                cursor.execute(f"SELECT * FROM phonebook WHERE surname like'{name}%'")
-                for row in cursor.fetchall():
-                    print(row)
-            else:
-                number = input("Input the number: ")
-                cursor.execute(f"SELECT * FROM phonebook WHERE number like'{number}%'")
-                for row in cursor.fetchall():
-                    print(row)
-
-def call_insert():
-    num = int(input("How many users do you want to add? "))
-    for i in range(num):
-        print(f"\nUser {i+1}:")
-        name = input("name: ")
-        surname = input("surname: ")
-        phone = input("phone: ")
-        
-
-        cur.execute("INSERT INTO phonebook (name, surname, phone) VALUES (%s, %s, %s)", (name, surname, phone))
-        conn.commit()
-        print("Inserted successfully.")
-
-def query_pagination():
-    try:
-        page_size = int(input("Enter how many records per page (limit): "))
-        page_number = int(input("Enter page number: "))
-
-        offset = (page_number - 1) * page_size
-
-        cur.execute("SELECT * FROM phonebook ORDER BY user_id LIMIT %s OFFSET %s", (page_size, offset))
-        rows = cur.fetchall()
-
-        if rows:
-            print(tabulate(rows, headers=["ID", "Name", "Surname", "Phone"], tablefmt="grid"))
-        else:
-            print("Not found on this page.")
-    except ValueError:
-        print("Please enter valid integers for page size and number.")
-
-
-def insert_data():
-    print('Type "csv" or "con" to choose option between uploading csv file or typing from console: ')
-    method = input().lower()
-    if method == "con":
-        name = input("Name: ")
-        surname = input("Surname: ")
-        phone = input("Phone: ")
-        cur.execute("INSERT INTO phonebook (name, surname, phone) VALUES (%s, %s, %s)", (name, surname, phone))
-    elif method == "csv":
-        filepath = input("Enter a file path with proper extension: ")
-        with open(filepath, 'r') as f:
-            reader = csv.reader(f)
-            next(reader)  # Skip the header row
-            for row in reader:
-                cur.execute("INSERT INTO phonebook (name, surname, phone) VALUES (%s, %s, %s)", tuple(row))
-
-
-def delete_data():
-    phone = input('Type phone number which you want to delete: ')
-    cur.execute("DELETE FROM phonebook WHERE phone = %s", (phone,))
-    conn.commit()
-    
-def query_data():
-    column = input("Type the name of the column which will be used for searching data: ")
-    value = input(f"Type {column} of the user: ")
-    cur.execute(f"SELECT * FROM phonebook WHERE {column} = %s", (value,))
-    rows = cur.fetchall()
-    print(tabulate(rows, headers=["ID", "Name", "Surname", "Phone"]))
-
-def display_data():
-    cur.execute("SELECT * from phonebook;")
-    rows = cur.fetchall()
-    print(tabulate(rows, headers=["ID", "Name", "Surname", "Phone"], tablefmt='fancy_grid'))
-
-while True:
-    print("""
+MENU = """
     List of the commands:
     1. Type "i" or "I" in order to INSERT data to the table.
     2. Type "q" or "Q" in order to make specific QUERY in the table.
@@ -111,27 +18,127 @@ while True:
     6. Type "8" in order to see all informations about person.
     7. Type "9" in order to add many users by one running code.
     8. Type "p" in order to query with pagination.
-    """)
+    """
 
-    command = input().lower()
 
-    if command == "i":
-        insert_data()
-    elif command == "8":
-        all_records()
-    elif command == "9":
-        call_insert()
-    elif command == "d":
-        delete_data()
-    elif command == "q":
-        query_data()
-    elif command == "s":
-        display_data()
-    elif command == "p":
-        query_pagination()
-    elif command == "f":
-        break
+def connect():
+    import psycopg2
 
-conn.commit()
-cur.close()
-conn.close()
+    return psycopg2.connect(host="localhost", dbname="pp2", user="postgres",
+                            password="postgres", port=5432)
+
+
+def all_records(repo):
+    n = input("Input 'name' to search by name, or anything else to search by number: ")
+    if n.lower() == "name":
+        name = input("input the name: ")
+        rows = repo.search_name_prefix(name)
+    elif n.lower() == "surname":
+        input("input the surname: ")
+        rows = repo.search_surname_prefix(name)  # baseline defect R-03
+    else:
+        number = input("Input the number: ")
+        rows = repo.search_number_prefix(number)
+    for row in rows:
+        print(row)
+
+
+def call_insert(repo, conn):
+    num = int(input("How many users do you want to add? "))
+    for i in range(num):
+        print(f"\nUser {i+1}:")
+        name = input("name: ")
+        surname = input("surname: ")
+        phone = input("phone: ")
+        repo.add(name, surname, phone)
+        conn.commit()
+        print("Inserted successfully.")
+
+
+def query_pagination(repo):
+    try:
+        page_size = int(input("Enter how many records per page (limit): "))
+        page_number = int(input("Enter page number: "))
+
+        offset = (page_number - 1) * page_size
+        rows = repo.page(page_size, offset)
+
+        if rows:
+            print(tabulate(rows, headers=HEADERS, tablefmt="grid"))
+        else:
+            print("Not found on this page.")
+    except ValueError:
+        print("Please enter valid integers for page size and number.")
+
+
+def insert_data(repo):
+    print('Type "csv" or "con" to choose option between uploading csv file '
+          'or typing from console: ')
+    method = input().lower()
+    if method == "con":
+        name = input("Name: ")
+        surname = input("Surname: ")
+        phone = input("Phone: ")
+        repo.add(name, surname, phone)
+    elif method == "csv":
+        filepath = input("Enter a file path with proper extension: ")
+        with open(filepath, 'r') as f:
+            reader = csv.reader(f)
+            next(reader)  # Skip the header row
+            repo.add_rows(reader)
+
+
+def delete_data(repo, conn):
+    phone = input('Type phone number which you want to delete: ')
+    repo.delete_by_phone(phone)
+    conn.commit()
+
+
+def query_data(repo):
+    column = input("Type the name of the column which will be used for searching data: ")
+    value = input(f"Type {column} of the user: ")
+    rows = repo.find_by_column(column, value)
+    print(tabulate(rows, headers=HEADERS))
+
+
+def display_data(repo):
+    rows = repo.all()
+    print(tabulate(rows, headers=HEADERS, tablefmt='fancy_grid'))
+
+
+def run_menu(repo, conn):
+    while True:
+        print(MENU)
+        command = input().lower()
+
+        if command == "i":
+            insert_data(repo)
+        elif command == "8":
+            all_records(repo)
+        elif command == "9":
+            call_insert(repo, conn)
+        elif command == "d":
+            delete_data(repo, conn)
+        elif command == "q":
+            query_data(repo)
+        elif command == "s":
+            display_data(repo)
+        elif command == "p":
+            query_pagination(repo)
+        elif command == "f":
+            break
+
+
+def main(conn=None):
+    conn = conn or connect()
+    repo = PhonebookRepository(conn)
+    repo.create_table()
+    try:
+        run_menu(repo, conn)
+        conn.commit()
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    main()
