@@ -11,9 +11,15 @@ holds no production system and no real personal data.
 
 ## Architecture
 
-* `phonebook.py`: console menu (input/print) and database access.
+* `phonebook.py`: console menu (input/print). `main(conn=None)` opens the
+  connection, so tests can inject one. Importing it must not connect.
+* `phonebook_repo.py`: `PhonebookRepository`, the only place with SQL. It
+  never commits; the menu decides when a transaction ends.
 * `phonebook_v1.py`: legacy LAB10 version. Do not edit; do not "fix" it.
-* `tests/`: pytest suite. Tests must run without a real PostgreSQL server.
+* `tests/`: pytest suite. Tests must run without a real PostgreSQL server
+  (`tests/sqlite_adapter.py`). Set `PB_TEST_DSN` to also run them against a
+  throwaway PostgreSQL database; never point it at a real one, the fixture
+  drops the `phonebook` table.
 * `scripts/repro_baseline.sh`: manual scenarios against a throwaway Docker
   database on `localhost:5432`.
 * `docs/`: acceptance criteria, evidence logs, report.
@@ -29,7 +35,7 @@ python -m venv .venv
 
 * `.venv/Scripts/python -m pytest -q`
 * `.venv/Scripts/python -m ruff check .`
-* `.venv/Scripts/python -m bandit -q -r . -x ./.venv,./tests`
+* `.venv/Scripts/python -m bandit -q phonebook.py phonebook_repo.py`
 * `.venv/Scripts/python -m py_compile <file>`
 * `git status`, `git diff`, `git log`, `git show`
 * Read-only file inspection (`cat`, `grep`, `ls`).

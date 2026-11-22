@@ -12,7 +12,10 @@ This repository is the subject of Software Engineering Assignment #05
 
 | Path | Role |
 |------|------|
-| `phonebook.py` | Main program: console menu and all database access (LAB11 version) |
+| `phonebook.py` | Entry point: console menu and prompts (LAB11 version) |
+| `phonebook_repo.py` | `PhonebookRepository`: every SQL statement, no input/print |
+| `tests/` | pytest suite (SQLite adapter by default, PostgreSQL optional) |
+| `pyproject.toml` | ruff and pytest settings |
 | `phonebook_v1.py` | Older LAB10 version, kept only for reference; not maintained |
 | `phonebook.csv` | Sample CSV file for import (currently empty) |
 | `scripts/repro_baseline.sh` | Replays menu scenarios against a throwaway database |
@@ -21,7 +24,9 @@ This repository is the subject of Software Engineering Assignment #05
 ## Requirements
 
 * Python 3.13 (tested with 3.13.0 on Windows 11)
-* PostgreSQL 17 reachable on `localhost:5432`, database `pp2`
+* PostgreSQL 17 reachable on `localhost:5432`, database `pp2`, user
+  `postgres`. The connection settings are still hardcoded in `phonebook.py`
+  (`connect()`); see risk R-05 in the report.
 * Docker, only if you want a throwaway database for testing
 
 ## Setup
@@ -46,15 +51,17 @@ docker run -d --name pb-a05-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=pp2 
 ```
 
 Menu keys: `i` insert (console or CSV), `q` query by column, `d` delete by
-phone, `s` show all, `8` search, `9` bulk insert, `p` pagination, `f` exit.
+phone, `s` show all, `8` prefix search by name, surname or phone, `9` bulk
+insert, `p` pagination, `f` exit.
 Data typed with `i` is committed when you exit with `f`.
 
 ## Checks
 
 ```bash
-.venv/Scripts/python -m pytest -q
-.venv/Scripts/python -m ruff check phonebook.py
-.venv/Scripts/python -m bandit -q phonebook.py
+.venv/Scripts/python -m pytest -q                    # no database needed
+PB_TEST_DSN="host=localhost port=5432 dbname=pp2_test user=postgres password=<pw>"   .venv/Scripts/python -m pytest -q                  # also against PostgreSQL
+.venv/Scripts/python -m ruff check .
+.venv/Scripts/python -m bandit -q phonebook.py phonebook_repo.py
 bash scripts/repro_baseline.sh HEAD      # needs the Docker database above
 ```
 
