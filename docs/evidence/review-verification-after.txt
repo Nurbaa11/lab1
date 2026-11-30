@@ -1,0 +1,27 @@
+--- F1: seats 'nan' via register()
+    result: Decision(status='REJECTED', message='Seats must be a whole number from 1 to 4', seats_left=5)
+--- F2: seats 'inf' via register()
+    result: Decision(status='REJECTED', message='Seats must be a whole number from 1 to 4', seats_left=5)
+--- F8: seats True (bool) via register()
+    result: Decision(status='REJECTED', message='Seats must be a whole number from 1 to 4', seats_left=5)
+--- F7: email 'a@b..com' (double dot in domain)
+    result: Decision(status='ACCEPTED', message='Registered', seats_left=4)
+--- F3: CLI with no arguments
+    result: (2, 'usage: cli.py [-h] [--data DATA] [--list] [name] [email] [seats]\ncli.py: error: NAME, EMAIL and SEATS are required (or use --list)')
+--- F3b: registrations.csv after the no-argument run exists?
+    result: False
+--- F4: CLI name starting with '=' is accepted
+    result: (0, 'ACCEPTED: Registered (seats left: 4)')
+--- F4b: raw cell written to registrations.csv
+    result: ['"\'=HYPERLINK(""http://example.invalid"",""Click"")",eve@example.com,1\n']
+--- F5: load() of a CSV with seats 'two'
+    CRASH: CorruptDataError C:\Users\nurrr\AppData\Local\Temp\tmpk8hn8nnv\registrations.csv, line 2
+    at eventreg\storage.py:37
+--- F5b: CLI --list on that CSV
+    result: ERROR: registrations file is damaged (registrations.csv, line 2); nothing was changed.
+--- F6: CLI --list on a header-only CSV (no registrations)
+    result: Seats left: 10
+--- F9: name with ANSI escape is stored and printed raw
+    result: (0, True)
+--- F11: Python stores inner spaces of the name unchanged
+    result: 'Dana   Serikova'

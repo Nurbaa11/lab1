@@ -16,3 +16,5 @@
 | (debugging: Excel rejected COM calls while busy; added retry helper in build script) | low-code (Excel) | 20:38 | 20:41 |
 | (testing done: 10/10 cases in Excel) | low-code (Excel) | | 20:39 |
 | Agentic code review (read-only) | code (Python) | 20:39 | |
+| (review done: 9 Python + 8 Excel probes) | code (Python) | | 20:41 |
+| Fixes from review + tests | code (Python) | 20:41 | |

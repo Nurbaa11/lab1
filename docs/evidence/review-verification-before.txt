@@ -1,0 +1,32 @@
+--- F1: seats 'nan' via register()
+    result: Decision(status='REJECTED', message='cannot convert float NaN to integer', seats_left=5)
+--- F2: seats 'inf' via register()
+    CRASH: OverflowError cannot convert float infinity to integer
+    at eventreg\validation.py:30
+--- F8: seats True (bool) via register()
+    result: Decision(status='ACCEPTED', message='Registered', seats_left=4)
+--- F7: email 'a@b..com' (double dot in domain)
+    result: Decision(status='ACCEPTED', message='Registered', seats_left=4)
+--- F3: CLI with no arguments
+    result: (1, 'REJECTED: Invalid email address (seats left: 5)')
+--- F3b: registrations.csv after the no-argument run exists?
+    result: False
+--- F4: CLI name starting with '=' is accepted
+    result: (0, 'ACCEPTED: Registered (seats left: 4)')
+--- F4b: raw cell written to registrations.csv
+    result: ['"=HYPERLINK(""http://example.invalid"",""Click"")",eve@example.com,1\n']
+--- F5: load() of a CSV with seats 'two'
+    CRASH: ValueError invalid literal for int() with base 10: 'two'
+    at eventreg\storage.py:13
+--- F5b: CLI --list on that CSV
+    result:                                                ~~~^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'two'
+--- F6: CLI --list on a header-only CSV (no registrations)
+    result: Aigerim Sadykova               aigerim@example.com            3
+Bolat Nurlanov                 bolat@example.com              2
+Seats left: 5
+--- F9: name with ANSI escape is stored and printed raw
+    result: (0, True)
+--- F11: Python stores inner spaces of the name unchanged
+    result: 'Dana   Serikova'
+F3c register(None, x@example.com, 1): Decision(status='ACCEPTED', message='Registered', seats_left=9) [{'name': 'None', 'email': 'x@example.com', 'seats': 1}]

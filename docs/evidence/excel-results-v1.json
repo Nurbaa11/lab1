@@ -1,0 +1,292 @@
+[
+ {
+  "id": "TC01",
+  "observed": [
+   [
+    "ACCEPTED",
+    "Registered",
+    3
+   ]
+  ],
+  "expected": [
+   [
+    "ACCEPTED",
+    "Registered",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "TC02",
+  "observed": [
+   [
+    "ACCEPTED",
+    "Registered",
+    1
+   ],
+   [
+    "ACCEPTED",
+    "Registered",
+    0
+   ]
+  ],
+  "expected": [
+   [
+    "ACCEPTED",
+    "Registered",
+    1
+   ],
+   [
+    "ACCEPTED",
+    "Registered",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "TC03",
+  "observed": [
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ],
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ]
+  ],
+  "expected": [
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ],
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "TC04",
+  "observed": [
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ],
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ]
+  ],
+  "expected": [
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ],
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "TC05",
+  "observed": [
+   [
+    "REJECTED",
+    "Invalid email address",
+    5
+   ],
+   [
+    "REJECTED",
+    "Invalid email address",
+    5
+   ],
+   [
+    "REJECTED",
+    "Invalid email address",
+    5
+   ]
+  ],
+  "expected": [
+   [
+    "REJECTED",
+    "Invalid email address",
+    5
+   ],
+   [
+    "REJECTED",
+    "Invalid email address",
+    5
+   ],
+   [
+    "REJECTED",
+    "Invalid email address",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "TC06",
+  "observed": [
+   [
+    "REJECTED",
+    "Name must be 2-50 characters",
+    5
+   ],
+   [
+    "REJECTED",
+    "Name must be 2-50 characters",
+    5
+   ]
+  ],
+  "expected": [
+   [
+    "REJECTED",
+    "Name must be 2-50 characters",
+    5
+   ],
+   [
+    "REJECTED",
+    "Name must be 2-50 characters",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "TC07",
+  "observed": [
+   [
+    "ACCEPTED",
+    "Registered",
+    4
+   ],
+   [
+    "REJECTED",
+    "This email is already registered",
+    4
+   ],
+   [
+    "REJECTED",
+    "This email is already registered",
+    4
+   ]
+  ],
+  "expected": [
+   [
+    "ACCEPTED",
+    "Registered",
+    4
+   ],
+   [
+    "REJECTED",
+    "This email is already registered",
+    4
+   ],
+   [
+    "REJECTED",
+    "This email is already registered",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "TC08",
+  "observed": [
+   [
+    "ACCEPTED",
+    "Registered",
+    1
+   ],
+   [
+    "REJECTED",
+    "Not enough seats: 1 left",
+    1
+   ],
+   [
+    "ACCEPTED",
+    "Registered",
+    0
+   ]
+  ],
+  "expected": [
+   [
+    "ACCEPTED",
+    "Registered",
+    1
+   ],
+   [
+    "REJECTED",
+    "Not enough seats: 1 left",
+    1
+   ],
+   [
+    "ACCEPTED",
+    "Registered",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "TC09",
+  "observed": [
+   [
+    "ACCEPTED",
+    "Registered",
+    4
+   ],
+   [
+    "REJECTED",
+    "Name must be 2-50 characters",
+    4
+   ]
+  ],
+  "expected": [
+   [
+    "ACCEPTED",
+    "Registered",
+    4
+   ],
+   [
+    "REJECTED",
+    "Name must be 2-50 characters",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "TC10",
+  "observed": [
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ],
+   [
+    "ACCEPTED",
+    "Registered",
+    2
+   ]
+  ],
+  "expected": [
+   [
+    "REJECTED",
+    "Seats must be a whole number from 1 to 4",
+    5
+   ],
+   [
+    "ACCEPTED",
+    "Registered",
+    2
+   ]
+  ]
+ }
+]

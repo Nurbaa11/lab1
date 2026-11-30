@@ -27,9 +27,15 @@ def main(argv=None):
     p.add_argument("--data", default="registrations.csv")
     p.add_argument("--list", action="store_true")
     args = p.parse_args(argv)
+    if not args.list and None in (args.name, args.email, args.seats):
+        p.error("NAME, EMAIL and SEATS are required (or use --list)")  # finding F3
 
-    regs = storage.load(args.data) or list(SAMPLE)
-    event = Event(CAPACITY, MAX_SEATS, regs)
+    try:
+        regs = storage.load(args.data)
+    except storage.CorruptDataError as err:
+        print(f"ERROR: registrations file is damaged ({err}); nothing was changed.")
+        return 2
+    event = Event(CAPACITY, MAX_SEATS, list(SAMPLE) if regs is None else regs)
 
     if args.list:
         for r in event.registrations:
