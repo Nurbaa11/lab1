@@ -18,7 +18,7 @@
     B3 shows 'Dana Serikova'; trimmed name F3='Dana Serikova'
     seats value F9='invalid'
     result: REJECTED | Seats must be a whole number from 1 to 4 | 5.0
---- X6 seats text '2.5' (locale decimal)
+--- X6 seats text '2.5'
     B3 shows 'Dana Serikova'; trimmed name F3='Dana Serikova'
     seats value F9=2.5
     result: REJECTED | Seats must be a whole number from 1 to 4 | 5.0

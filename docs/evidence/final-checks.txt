@@ -1,4 +1,4 @@
-# Final checks, 2026-11-30 20:47
+# Final checks, 2026-11-30 20:48
 
 $ .venv/Scripts/python -m pytest -q
 .................................                                        [100%]
@@ -6,18 +6,8 @@ $ .venv/Scripts/python -m pytest -q
 [exit code: 0]
 
 $ .venv/Scripts/python -m ruff check --no-cache --select E,F,W,B eventreg tests lowcode scripts
-lowcode\probe_excel.py:15:89: E501 Line too long (89 > 88)
-   |
-13 |     ("X4 seats text 'nan'", "Dana Serikova", "dana@example.com", "nan"),
-14 |     ("X5 seats text 'inf'", "Dana Serikova", "dana@example.com", "inf"),
-15 |     ("X6 seats text '2.5' (locale decimal)", "Dana Serikova", "dana@example.com", "2.5"),
-   |                                                                                         ^ E501
-16 |     ("X7 seats TRUE (boolean)", "Dana Serikova", "dana@example.com", True),
-17 |     ("X8 email a@b..com", "Dana Serikova", "a@b..com", 1),
-   |
-
-Found 1 error.
-[exit code: 1]
+All checks passed!
+[exit code: 0]
 
 $ .venv/Scripts/python -m bandit -q -r eventreg lowcode
 [exit code: 0]

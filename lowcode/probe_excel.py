@@ -12,7 +12,7 @@ PROBES = [
      '=HYPERLINK("http://example.invalid","Click")', "eve@example.com", 1),
     ("X4 seats text 'nan'", "Dana Serikova", "dana@example.com", "nan"),
     ("X5 seats text 'inf'", "Dana Serikova", "dana@example.com", "inf"),
-    ("X6 seats text '2.5' (locale decimal)", "Dana Serikova", "dana@example.com", "2.5"),
+    ("X6 seats text '2.5'", "Dana Serikova", "dana@example.com", "2.5"),
     ("X7 seats TRUE (boolean)", "Dana Serikova", "dana@example.com", True),
     ("X8 email a@b..com", "Dana Serikova", "a@b..com", 1),
 ]
