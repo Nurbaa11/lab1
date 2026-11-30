@@ -1,0 +1,76 @@
+# Final checks (15e3241), 2026-11-30 20:45
+
+$ .venv/Scripts/python -m pytest -q
+.................................                                        [100%]
+33 passed in 0.07s
+[exit code: 0]
+
+$ .venv/Scripts/python -m ruff check --no-cache --select E,F,W,B eventreg tests lowcode scripts
+lowcode\probe_excel.py:15:89: E501 Line too long (89 > 88)
+   |
+13 |     ("X4 seats text 'nan'", "Dana Serikova", "dana@example.com", "nan"),
+14 |     ("X5 seats text 'inf'", "Dana Serikova", "dana@example.com", "inf"),
+15 |     ("X6 seats text '2.5' (locale decimal)", "Dana Serikova", "dana@example.com", "2.5"),
+   |                                                                                         ^ E501
+16 |     ("X7 seats TRUE (boolean)", "Dana Serikova", "dana@example.com", True),
+17 |     ("X8 email a@b..com", "Dana Serikova", "a@b..com", 1),
+   |
+
+lowcode\probe_excel.py:32:89: E501 Line too long (94 > 88)
+   |
+30 |         xl.Calculate()
+31 |         print(f"--- {title}")
+32 |         print(f"    B3 shows {f.Range('B3').Text!r}; trimmed name F3={f.Range('F3').Value!r}")
+   |                                                                                         ^^^^^^ E501
+33 |         print(f"    seats value F9={f.Range('F9').Value!r}")
+34 |         print(f"    result: {f.Range('B7').Value} | {f.Range('B8').Value} | {f.Range('B9').Value}")
+   |
+
+lowcode\probe_excel.py:34:89: E501 Line too long (99 > 88)
+   |
+32 |         print(f"    B3 shows {f.Range('B3').Text!r}; trimmed name F3={f.Range('F3').Value!r}")
+33 |         print(f"    seats value F9={f.Range('F9').Value!r}")
+34 |         print(f"    result: {f.Range('B7').Value} | {f.Range('B8').Value} | {f.Range('B9').Value}")
+   |                                                                                         ^^^^^^^^^^^ E501
+35 |     wb.Close(False)
+36 | finally:
+   |
+
+tests\test_review_fixes.py:56:89: E501 Line too long (89 > 88)
+   |
+54 |     path = tmp_path / "r.csv"
+55 |     path.write_text("name,email,seats\nDana,dana@example.com,two\n", "utf-8")
+56 |     assert cli.main(["Erlan Testov", "erlan@example.com", "1", "--data", str(path)]) == 2
+   |                                                                                         ^ E501
+57 |     assert "damaged" in capsys.readouterr().out
+58 |     assert "two" in path.read_text("utf-8")
+   |
+
+Found 4 errors.
+[exit code: 1]
+
+$ .venv/Scripts/python -m bandit -q -r eventreg lowcode
+[exit code: 0]
+
+# SCA: runtime has no third-party packages (requirements.txt is stdlib only); dev tools audited:
+$ .venv/Scripts/python -m pip_audit -r requirements-dev.txt --progress-spinner off
+Found 1 known vulnerability in 1 package
+Name   Version ID              Fix Versions
+------ ------- --------------- ------------
+pytest 8.3.4   PYSEC-2026-1845 9.0.3
+[exit code: 1]
+
+$ .venv/Scripts/python lowcode/run_cases_excel.py
+TC01 PASS 
+TC02 PASS 
+TC03 PASS 
+TC04 PASS 
+TC05 PASS 
+TC06 PASS 
+TC07 PASS 
+TC08 PASS 
+TC09 PASS 
+TC10 PASS 
+10/10 cases passed in Excel
+[exit code: 0]
+

@@ -53,7 +53,8 @@ def test_f4_formula_like_names_are_neutralised_in_csv_and_round_trip(tmp_path, n
 def test_f5_corrupt_csv_gives_clear_error_and_no_change(tmp_path, capsys):
     path = tmp_path / "r.csv"
     path.write_text("name,email,seats\nDana,dana@example.com,two\n", "utf-8")
-    assert cli.main(["Erlan Testov", "erlan@example.com", "1", "--data", str(path)]) == 2
+    args = ["Erlan Testov", "erlan@example.com", "1", "--data", str(path)]
+    assert cli.main(args) == 2
     assert "damaged" in capsys.readouterr().out
     assert "two" in path.read_text("utf-8")
 
