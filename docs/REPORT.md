@@ -11,7 +11,7 @@
 | Chosen application | **Student event organizer: "Python Workshop" registration check** |
 | Date | 30 November 2026 |
 | AI assistant | Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), Anthropic |
-| Source code | https://github.com/Nurbaa11/lab1/tree/assignment06 (tags `baseline`, `code-v1`, `lowcode-v1`, `final`) |
+| Source code | https://github.com/Nurbaa11/lab1/tree/assignment06 (on GitHub the tags are `a06-baseline`, `a06-code-v1`, `a06-lowcode-v1`, `a06-final`) |
 | Environment | Windows 11 Pro, Python 3.13.0, Microsoft Excel 16.0 (desktop, already installed), Git Bash |
 
 ---
