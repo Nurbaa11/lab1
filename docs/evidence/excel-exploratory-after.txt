@@ -1,0 +1,32 @@
+--- X1 inner spaces in name
+    B3 shows 'Dana   Serikova'; trimmed name F3='Dana Serikova'
+    seats value F9=1.0
+    result: ACCEPTED | Registered | 4.0
+--- X2 name typed as formula =1+1
+    B3 shows '=1+1'; trimmed name F3='=1+1'
+    seats value F9=1.0
+    result: ACCEPTED | Registered | 4.0
+--- X3 name typed as =HYPERLINK(...)
+    B3 shows '=HYPERLINK("http://example.invalid","Click")'; trimmed name F3='=HYPERLINK("http://example.invalid","Click")'
+    seats value F9=1.0
+    result: ACCEPTED | Registered | 4.0
+--- X4 seats text 'nan'
+    B3 shows 'Dana Serikova'; trimmed name F3='Dana Serikova'
+    seats value F9='invalid'
+    result: REJECTED | Seats must be a whole number from 1 to 4 | 5.0
+--- X5 seats text 'inf'
+    B3 shows 'Dana Serikova'; trimmed name F3='Dana Serikova'
+    seats value F9='invalid'
+    result: REJECTED | Seats must be a whole number from 1 to 4 | 5.0
+--- X6 seats text '2.5' (locale decimal)
+    B3 shows 'Dana Serikova'; trimmed name F3='Dana Serikova'
+    seats value F9=2.5
+    result: REJECTED | Seats must be a whole number from 1 to 4 | 5.0
+--- X7 seats TRUE (boolean)
+    B3 shows 'Dana Serikova'; trimmed name F3='Dana Serikova'
+    seats value F9='invalid'
+    result: REJECTED | Seats must be a whole number from 1 to 4 | 5.0
+--- X8 email a@b..com
+    B3 shows 'Dana Serikova'; trimmed name F3='Dana Serikova'
+    seats value F9=1.0
+    result: ACCEPTED | Registered | 4.0

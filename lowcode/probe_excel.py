@@ -24,7 +24,7 @@ try:
     wb = xl.Workbooks.Open(str(WB))
     f = wb.Worksheets("Form")
     for title, name, email, seats in PROBES:
-        f.Range("B3").Formula = name if str(name).startswith("=") else name
+        f.Range("B3").Value = name
         f.Range("B4").Value = email
         f.Range("B5").Value = seats
         xl.Calculate()

@@ -18,3 +18,4 @@
 | Agentic code review (read-only) | code (Python) | 20:39 | |
 | (review done: 9 Python + 8 Excel probes) | code (Python) | | 20:41 |
 | Fixes from review + tests | code (Python) | 20:41 | |
+| (fixes done: 4 Python fixes + 1 Excel config fix) | both | | 20:44 |

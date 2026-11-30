@@ -96,6 +96,10 @@ def build():
         form.Range("A1").Font.Bold = True
         form.Range("A1").Font.Size = 14
         form.Range("B3:B5").Interior.Color = 0xCCFFFF  # light yellow inputs
+        # Text format: a name typed as "=..." stays literal text instead of
+        # being run as a formula (exploratory finding X2/X3).
+        retry(lambda: setattr(form.Range("B3:B4"), "NumberFormat", "@"))
+        retry(lambda: setattr(regs.Range("A2:B500"), "NumberFormat", "@"))
         form.Range("B7:B9").Font.Bold = True
         form.Range("E2").Font.Bold = True
         dv = form.Range("B5").Validation
